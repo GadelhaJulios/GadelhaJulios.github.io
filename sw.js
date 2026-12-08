@@ -1,6 +1,6 @@
-/* JULIOS 3.1: offline fallback only. Never cache API requests, financial data or credentials. */
+/* JULIOS 3.2: offline fallback only. Never cache API requests, financial data or credentials. */
 'use strict';
-const CACHE='julios-app-offline-v3.1';
+const CACHE='julios-app-offline-v3.2';
 const OFFLINE=new URL('./offline.html',self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.add(new Request(OFFLINE,{cache:'reload'}))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const k of await caches.keys()){if(k.startsWith('julios-app-offline-')&&k!==CACHE)await caches.delete(k);}await self.clients.claim();})()));
